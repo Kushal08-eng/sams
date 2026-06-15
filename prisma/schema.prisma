@@ -2,7 +2,6 @@
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
 }
 
 generator client {
@@ -36,7 +35,7 @@ enum UserRole {
 
 model Attendance {
   id        String   @id @default(cuid())
-  userId    String   @db.Cuid
+  userId    String
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   date      DateTime
   status    AttendanceStatus
@@ -57,7 +56,7 @@ enum AttendanceStatus {
 
 model LeaveRequest {
   id        String       @id @default(cuid())
-  userId    String       @db.Cuid
+  userId    String
   user      User         @relation(fields: [userId], references: [id], onDelete: Cascade)
   startDate DateTime
   endDate   DateTime
@@ -87,7 +86,7 @@ model Department {
 
 model Class {
   id           String @id @default(cuid())
-  departmentId String @db.Cuid
+  departmentId String
   name         String
   section      String
 
@@ -96,7 +95,7 @@ model Class {
 
 model Subject {
   id      String @id @default(cuid())
-  classId String @db.Cuid
+  classId String 
   name    String
   code    String @unique
 
