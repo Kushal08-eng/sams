@@ -29,3 +29,5 @@ export const prisma = new Proxy({} as PrismaClient, {
     return undefined;
   },
 }) as PrismaClient;
+
+export const db = prisma;
